@@ -53,7 +53,7 @@ enum Commands {
 }
 
 fn plugin(url: String) -> mesh_llm_plugin::SimplePlugin {
-    let name = "splash-plugin";
+    let name = "splash";
     mesh_llm_plugin::plugin! {
         metadata: PluginMetadata::new(name, env!("CARGO_PKG_VERSION"), plugin_server_info(
             name, env!("CARGO_PKG_VERSION"), "Splash", "Managed local Splash inference", None::<String>)),

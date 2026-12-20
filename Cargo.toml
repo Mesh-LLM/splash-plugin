@@ -6,6 +6,10 @@ license = "Apache-2.0"
 description = "Splash inference plugin for Mesh LLM (Apple Silicon)"
 repository = "https://github.com/Mesh-LLM/splash-plugin"
 
+[[bin]]
+name = "splash"
+path = "src/main.rs"
+
 [dependencies]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }

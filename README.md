@@ -23,7 +23,7 @@ Add to `~/.mesh-llm/config.toml`:
 mode = "on_demand"   # don't also load a built-in model
 
 [[plugin]]
-name = "splash-plugin"
+name = "splash"
 args = ["serve"]
 ```
 
@@ -49,7 +49,7 @@ across nodes. Splash is Apache-2.0; model weights carry their own licenses.
 ## Development
 
 `cargo test`, `cargo clippy --all-targets -- -D warnings`,
-`scripts/package.sh` builds `dist/splash-plugin-aarch64-apple-darwin.tar.gz`.
+`scripts/package.sh` builds `dist/splash-aarch64-apple-darwin.tar.gz`.
 `python3 scripts/acceptance.py --base-url http://127.0.0.1:9337/v1`
 checks chat, tool calls and streaming against a running Mesh.
 
