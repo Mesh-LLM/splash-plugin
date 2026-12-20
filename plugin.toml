@@ -1,0 +1,4 @@
+name = "splash-plugin"
+version = "0.1.0"
+description = "Serve Splash (Apple Silicon) inference through Mesh."
+command = "splash-plugin"

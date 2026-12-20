@@ -1,0 +1,16 @@
+[package]
+name = "splash-plugin"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Splash inference plugin for Mesh LLM (Apple Silicon)"
+repository = "https://github.com/Mesh-LLM/splash-plugin"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+mesh-llm-plugin = { git = "https://github.com/Mesh-LLM/mesh-llm.git", rev = "4ae1ace57dbbe28d0c3d10a05ee542328e8e64e7" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
