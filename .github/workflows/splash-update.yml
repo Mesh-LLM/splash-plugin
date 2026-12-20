@@ -1,7 +1,7 @@
 name: splash-update
-# Splash has no webhook to us: poll its releases every 6 hours and open a bump PR.
+# Splash has no webhook to us: poll its releases weekly and open a bump PR.
 on:
-  schedule: [{ cron: "17 */6 * * *" }]
+  schedule: [{ cron: "17 3 * * 1" }]
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,11 +17,12 @@ jobs:
         run: |
           out=$(scripts/bump-splash.sh)
           [ -z "$out" ] && { echo up to date; exit 0; }
+          scripts/validate-splash.sh
           set -- $out; branch="splash-$3"
           git ls-remote --exit-code origin "refs/heads/$branch" && exit 0
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           git checkout -b "$branch"; git commit -qam "Bump Splash to $3 ($1)"; git push origin "$branch"
-          body="Pins Splash $3 (checksum from upstream). Merge, then tag \`$1\` on the merge commit to release."
+          body="Pins Splash $3 (checksum from upstream). Validated by CI (checksum, layout, serve flags, Inkling support). Before merging run scripts/e2e-local.sh on an Apple Silicon Mac (real inference, >= 100 tok/s). Merge, then tag \`$1\` on the merge commit to release."
           # The org blocks Actions from opening PRs; fall back to an issue with the compare link.
           gh pr create --title "Bump Splash to $3" --body "$body" ||
             gh issue create --title "Bump Splash to $3" --body "$body Open the PR: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$branch?expand=1"

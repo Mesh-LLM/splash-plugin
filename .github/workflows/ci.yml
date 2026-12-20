@@ -14,3 +14,4 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
       - run: scripts/package.sh
+      - run: scripts/validate-splash.sh

@@ -69,7 +69,9 @@ DFlash2 draft, so it varies with how predictable the text is.
 ## Releases and Splash updates
 
 CI (`ci.yml`) runs fmt, clippy, tests and packaging on every PR and push.
-`splash-update.yml` checks Splash's GitHub releases every 6 hours (Splash
+`splash-update.yml` checks Splash's GitHub releases weekly (Splash
 offers no webhook) and opens a PR pinning the new version and checksum
-with a patch bump. Merge it, then `git tag vX.Y.Z <merge-sha> && git push
+with a patch bump. CI validates the new Splash (checksum, layout, the serve
+flags we use, Inkling support); `scripts/e2e-local.sh` on an Apple Silicon Mac
+checks real inference through Mesh at >= 100 tok/s. Merge it, then `git tag vX.Y.Z <merge-sha> && git push
 origin vX.Y.Z`; `release.yml` builds and publishes the archive.
