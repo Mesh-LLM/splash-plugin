@@ -1,0 +1,23 @@
+name: splash-update
+# Splash has no webhook to us: poll its releases every 6 hours and open a bump PR.
+on:
+  schedule: [{ cron: "17 */6 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  bump:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          out=$(scripts/bump-splash.sh)
+          [ -z "$out" ] && { echo up to date; exit 0; }
+          set -- $out; branch="splash-$3"
+          git ls-remote --exit-code origin "refs/heads/$branch" && exit 0
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout -b "$branch"; git commit -qam "Bump Splash to $3 ($1)"; git push origin "$branch"
+          gh pr create --title "Bump Splash to $3" --body "Pins Splash $3 (checksum from upstream). Merge, then tag \`$1\` on the merge commit to release."

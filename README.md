@@ -65,3 +65,11 @@ Streaming via Mesh's API, 600 completion tokens, temperature 0:
 
 Same as hitting Splash directly (169 / 101 / 102). Speed comes from the
 DFlash2 draft, so it varies with how predictable the text is.
+
+## Releases and Splash updates
+
+CI (`ci.yml`) runs fmt, clippy, tests and packaging on every PR and push.
+`splash-update.yml` checks Splash's GitHub releases every 6 hours (Splash
+offers no webhook) and opens a PR pinning the new version and checksum
+with a patch bump. Merge it, then `git tag vX.Y.Z <merge-sha> && git push
+origin vX.Y.Z`; `release.yml` builds and publishes the archive.
