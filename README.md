@@ -27,7 +27,7 @@ name = "splash"
 args = ["serve"]
 ```
 
-Run `mesh-llm serve`. The first start downloads Splash (~120 MB) and the
+Run `mesh-llm serve`. The first start downloads Splash 1.9.2(~120 MB) and the
 model (~18 GB incl. draft); later starts reuse them. Once loaded, the model
 is listed in `curl http://127.0.0.1:9337/v1/models`.
 
@@ -39,7 +39,7 @@ is listed in `curl http://127.0.0.1:9337/v1/models`.
 - Anything after `--` goes to `splash serve` verbatim, e.g.
   `args = ["serve", "--", "--kv-format", "bf16"]`.
 - `--runtime DIR`: use an already-unpacked Splash release.
-- Splash runtime: `~/.mesh-llm/runtimes/splash-1.9.0`. Weights:
+- Splash runtime: `~/.mesh-llm/runtimes/splash-1.9.2`. Weights:
   `~/Library/Application Support/Splash/models`. Both survive plugin
   uninstall. `HF_TOKEN` is honoured.
 
@@ -71,7 +71,7 @@ DFlash2 draft, so it varies with how predictable the text is.
 CI (`ci.yml`) runs fmt, clippy, tests and packaging on every PR and push.
 `splash-update.yml` checks Splash's GitHub releases weekly (Splash
 offers no webhook) and opens a PR pinning the new version and checksum
-with a patch bump. CI validates the new Splash (checksum, layout, the serve
+with a patch bump. CI validates the new Splash 1.9.2(checksum, layout, the serve
 flags we use, Inkling support); `scripts/e2e-local.sh` on an Apple Silicon Mac
 checks real inference through Mesh at >= 100 tok/s. Merge it, then `git tag vX.Y.Z <merge-sha> && git push
 origin vX.Y.Z`; `release.yml` builds and publishes the archive.

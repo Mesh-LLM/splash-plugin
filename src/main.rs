@@ -11,9 +11,9 @@ use mesh_llm_plugin::{PluginMetadata, PluginRuntime, PluginStartupPolicy, plugin
 use std::{os::fd::AsFd, path::PathBuf, process::Stdio, time::Duration};
 use tokio::process::{Child, Command};
 
-const SPLASH_VERSION: &str = "1.9.0";
-const SPLASH_ASSET: &str = "splash-1.9.0-arm64-macos26.tar.gz";
-const SPLASH_SHA256: &str = "96a41123b4618e9023dbea8360a407200884be4b99f16c18652344a395a8bfe3";
+const SPLASH_VERSION: &str = "1.9.2";
+const SPLASH_ASSET: &str = "splash-1.9.2-arm64-macos26.tar.gz";
+const SPLASH_SHA256: &str = "1fd96f5e4d5b213935544f7e42aefe32bd24be57c0cc1a780292638e532b419c";
 const DEFAULT_MODEL: &str = "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M";
 
 #[derive(Parser)]
